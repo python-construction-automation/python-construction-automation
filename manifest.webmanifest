@@ -1,0 +1,19 @@
+{
+  "name": "Construction Project Tracking & Change Order Automation",
+  "short_name": "Construction Automation",
+  "description": "Production-focused Python automation for construction project tracking, document parsing, schedule sync, change orders, and compliance logging.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f8fafc",
+  "theme_color": "#1f4e79",
+  "lang": "en-US",
+  "categories": ["productivity", "developer", "business"],
+  "icons": [
+    { "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/assets/icons/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

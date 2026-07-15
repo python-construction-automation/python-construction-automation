@@ -1,0 +1,128 @@
+---
+layout: base
+title: Construction Project Tracking & Change Order Automation
+description: Production Python patterns for construction project tracking — RFI/submittal parsing, schedule sync, change order calculation, compliance logging, and alert routing.
+permalink: /
+eleventyNavigation:
+  key: Home
+  order: 1
+---
+{% from "partials/icons.njk" import icon %}
+
+<section class="hero-band">
+  <div class="shell">
+    <div class="hero">
+      <div class="hero__logo-row">
+        {% include "partials/logo.njk" %}
+      </div>
+      <h1 class="hero__title">{{ site.name }}</h1>
+      <p class="hero__subtitle">
+        Production-grade Python patterns for construction tech teams: ingest documents,
+        enforce taxonomies, calculate change orders, route alerts.
+      </p>
+      <div class="hero__body">
+        <p>
+          Construction project tracking breaks down when RFIs, submittals, schedule exports,
+          and change orders flow through hand-built scripts. This resource collects the
+          architectural patterns, schema contracts, and Python implementations that hold
+          up under bid bursts, monthly pay applications, and audit review.
+        </p>
+        <p>
+          The material is organized around three complementary areas: <a href="{{ site.url }}/automated-document-ingestion-parsing/">Automated Document Ingestion &amp; Parsing</a>
+          covers OCR preprocessing, field extraction, schema validation, async batching,
+          PDF/Excel sync, and error-handling protocols. <a href="{{ site.url }}/construction-data-architecture-taxonomy/">Construction Data Architecture &amp; Taxonomy</a>
+          covers WBS mapping, budget code standardization, RFI schema design, submittal
+          metadata frameworks, security boundaries, and fallback alert routing. <a href="{{ site.url }}/schedule-sync-integration/">Schedule Sync &amp; Critical Path Integration</a>
+          parses Primavera P6 and MS Project exports, detects critical-path deltas and
+          baseline variance, and logs the schedule impact of change orders and RFIs.
+        </p>
+        <p>
+          Every page targets developers, project managers, estimators, and Python automation
+          builders working at the intersection of Primavera/MS Project exports, Procore, Sage 300,
+          CSI MasterFormat, and the financial discipline change orders demand.
+        </p>
+      </div>
+
+      <div class="hero__cta-grid">
+        {% for section in sections %}
+          <a class="cta-button" data-icon="{{ section.icon }}" href="{{ site.url }}/{{ section.slug }}/">
+            <span class="cta-button__icon" aria-hidden="true">
+              {{ icon(section.icon, 'cta-icon') }}
+            </span>
+            <span class="cta-button__body">
+              <span class="cta-button__title">{{ section.title }}</span>
+              <span class="cta-button__desc">{{ section.blurb }}</span>
+            </span>
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="shell">
+  <section class="section-overview" aria-label="Explore the topics">
+    {% for section in sections %}
+      {% set sectionUrl = '/' + section.slug + '/' %}
+      <div class="section-card" data-accent="{{ section.icon }}">
+        <div class="section-card__head">
+          {{ icon(section.icon, 'section-card__icon') }}
+          <h2 class="section-card__title">
+            <a href="{{ site.url }}{{ sectionUrl }}">{{ section.title }}</a>
+          </h2>
+        </div>
+        <p class="section-card__blurb">{{ section.blurb }}</p>
+        <ul class="section-card__list">
+          {% for p in collections.docPages %}
+            {% set _depth = (p.url | trimSlash).split('/') | length %}
+            {% if _depth == 2 and (p.url | startsWith(sectionUrl)) %}
+              <li><a href="{{ site.url }}{{ p.url }}">{{ p.data.title }}</a></li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+        <a class="section-card__cta" href="{{ site.url }}{{ sectionUrl }}">
+          Open section
+          {{ icon('arrow-right', 'section-card__cta-icon') }}
+        </a>
+      </div>
+    {% endfor %}
+  </section>
+
+  <section class="start-here" aria-labelledby="start-here-heading">
+    <h2 id="start-here-heading" class="start-here__heading">Start here</h2>
+    <p class="start-here__lead">
+      New to building construction-automation pipelines in Python? These pages give you
+      the fastest path from a raw RFI or submittal to validated, routable data.
+    </p>
+    <ul class="start-here__list">
+      <li>
+        <a href="{{ site.url }}/automated-document-ingestion-parsing/ocr-preprocessing-for-construction-docs/">OCR Preprocessing for Construction Docs</a>
+        <span>Clean scanned drawings and submittals before extraction.</span>
+      </li>
+      <li>
+        <a href="{{ site.url }}/automated-document-ingestion-parsing/field-extraction-techniques/">Field Extraction Techniques</a>
+        <span>Pull structured fields from RFIs, submittals, and change orders.</span>
+      </li>
+      <li>
+        <a href="{{ site.url }}/automated-document-ingestion-parsing/schema-validation-rules/">Schema Validation Rules</a>
+        <span>Reject malformed records before they reach your ledger.</span>
+      </li>
+      <li>
+        <a href="{{ site.url }}/construction-data-architecture-taxonomy/wbs-mapping-strategies/">WBS Mapping Strategies</a>
+        <span>Align extracted data to a canonical work-breakdown structure.</span>
+      </li>
+      <li>
+        <a href="{{ site.url }}/construction-data-architecture-taxonomy/budget-code-standardization/">Budget Code Standardization</a>
+        <span>Normalize cost codes across Procore, Sage 300, and MasterFormat.</span>
+      </li>
+      <li>
+        <a href="{{ site.url }}/construction-data-architecture-taxonomy/rfi-schema-design/">RFI Schema Design</a>
+        <span>Model RFIs so change orders calculate cleanly downstream.</span>
+      </li>
+      <li>
+        <a href="{{ site.url }}/schedule-sync-integration/critical-path-delta-detection/">Critical Path Delta Detection</a>
+        <span>Catch schedule-driving changes between Primavera P6 and MS Project updates.</span>
+      </li>
+    </ul>
+  </section>
+</div>

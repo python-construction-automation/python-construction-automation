@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  {# Compose <title>: append site short-name only when the page title is
+     short enough to stay under the 60-char search-result title budget. #}
+  {% if page.url == '/' %}
+    {% set _pageTitle = site.name %}
+  {% elif title %}
+    {% set _suffix = ' · ' + site.shortName %}
+    {% set _pageTitle = title if (title | length) > (60 - (_suffix | length)) else (title + _suffix) %}
+  {% else %}
+    {% set _pageTitle = site.name %}
+  {% endif %}
+  <title>{{ _pageTitle }}</title>
+  <meta name="description" content="{{ description or site.description }}">
+  <link rel="canonical" href="{{ page.url | absUrl }}">
+
+  {# Favicons & PWA icons #}
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="{{ site.themeColor }}">
+
+  {# Apple PWA meta tags #}
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="{{ site.shortName }}">
+  <meta name="format-detection" content="telephone=no">
+
+  {# Open Graph / Twitter #}
+  <meta property="og:type" content="{% if page.url == '/' %}website{% else %}article{% endif %}">
+  <meta property="og:title" content="{{ title or site.name }}">
+  <meta property="og:description" content="{{ description or site.description }}">
+  <meta property="og:url" content="{{ page.url | absUrl }}">
+  <meta property="og:site_name" content="{{ site.shortName }}">
+  <meta property="og:image" content="{{ '/assets/og-image.png' | absUrl }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="{{ site.locale }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ title or site.name }}">
+  <meta name="twitter:description" content="{{ description or site.description }}">
+  <meta name="twitter:image" content="{{ '/assets/og-image.png' | absUrl }}">
+
+  {# Site-wide Organization JSON-LD — consistent on every page so search engines
+     can attribute the publisher across the property. #}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "{{ site.shortName }}",
+    "alternateName": "{{ site.name }}",
+    "url": "{{ site.url }}",
+    "logo": "{{ '/assets/icons/favicon.svg' | absUrl }}",
+    "description": "{{ site.description }}"
+  }
+  </script>
+  {% if page.url == '/' %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "{{ site.name }}",
+    "alternateName": "{{ site.shortName }}",
+    "url": "{{ site.url }}",
+    "description": "{{ site.description }}",
+    "inLanguage": "en-US",
+    "publisher": { "@type": "Organization", "name": "{{ site.shortName }}", "url": "{{ site.url }}" }
+  }
+  </script>
+  {% endif %}
+
+  <link rel="stylesheet" href="/assets/css/site.css?v={{ assets.siteCss }}">
+  <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css?v={{ assets.katexCss }}">
+  <link rel="preconnect" href="https://www.construction-automation.org">
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/service-worker.js').catch(function () { /* offline-only nicety */ });
+      });
+    }
+  </script>
+</head>
+<body>
+  <a class="visually-hidden" href="#main" style="position:absolute;left:-9999px;top:auto;">Skip to content</a>
+  {% include "partials/header.njk" %}
+  <main class="site-main" id="main">
+    {% block content %}{{ content | safe }}{% endblock %}
+  </main>
+  {% include "partials/footer.njk" %}
+
+  <script src="/assets/js/site.js?v={{ assets.siteJs }}" defer></script>
+</body>
+</html>

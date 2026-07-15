@@ -1,0 +1,52 @@
+{# Render breadcrumbs derived from the current page URL by looking up
+   matching docPages collection items so titles match content. #}
+{% set _crumbs = [] %}
+{% set _segments = (page.url | trimSlash).split('/') %}
+{% if _segments | length and _segments[0] %}
+  {% set _crumbs = [{ url: '/', title: 'Home' }] %}
+  {% set _path = '' %}
+  {% for seg in _segments %}
+    {% set _path = _path + '/' + seg %}
+    {% set _pathSlash = _path + '/' %}
+    {% set _matchedTitle = '' %}
+    {% for p in collections.docPages %}
+      {% if p.url == _pathSlash and not _matchedTitle %}
+        {% set _matchedTitle = p.data.title %}
+      {% endif %}
+    {% endfor %}
+    {% if not _matchedTitle %}
+      {% set _matchedTitle = seg | replace('-', ' ') | capitalize %}
+    {% endif %}
+    {% set _isCurrent = (_pathSlash == page.url) %}
+    {% set _crumbs = (_crumbs.push({ url: _pathSlash, title: _matchedTitle, current: _isCurrent }), _crumbs) %}
+  {% endfor %}
+{% endif %}
+
+{% if _crumbs | length > 1 %}
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  {% for crumb in _crumbs %}
+    {% if crumb.current %}
+      <span class="current" aria-current="page">{{ crumb.title }}</span>
+    {% else %}
+      <a href="{{ site.url }}{{ crumb.url }}">{{ crumb.title }}</a>
+      <span class="sep" aria-hidden="true">/</span>
+    {% endif %}
+  {% endfor %}
+</nav>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {% for crumb in _crumbs %}
+    {
+      "@type": "ListItem",
+      "position": {{ loop.index }},
+      "name": "{{ crumb.title | safe }}",
+      "item": "{{ crumb.url | absUrl }}"
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+{% endif %}

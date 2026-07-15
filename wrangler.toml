@@ -1,0 +1,12 @@
+name = "construction-automation-org"
+compatibility_date = "2026-01-15"
+
+# Deploy the static build output via the Workers Static Assets binding.
+# No `main` script is needed: this Worker is purely static-asset serving.
+[assets]
+directory = "./_site"
+not_found_handling = "404-page"
+html_handling = "auto-trailing-slash"
+
+[observability]
+enabled = true

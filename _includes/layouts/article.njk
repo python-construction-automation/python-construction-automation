@@ -1,0 +1,64 @@
+---
+layout: base
+---
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": {{ title | dump | safe }},
+  "description": {{ (description or site.description) | dump | safe }},
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "{{ page.url | absUrl }}"
+  },
+  "url": "{{ page.url | absUrl }}",
+  "inLanguage": "en-US",
+  "image": "{{ '/assets/icons/icon-512.png' | absUrl }}",
+  "author": {
+    "@type": "Organization",
+    "name": "Python Construction Automation",
+    "url": "https://github.com/python-construction-automation"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "{{ site.shortName }}",
+    "url": "{{ site.url }}",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "{{ '/assets/icons/icon-512.png' | absUrl }}"
+    }
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "{{ site.name }}",
+    "url": "{{ site.url }}"
+  }
+}
+</script>
+<div class="shell">
+  {% include "partials/breadcrumbs.njk" %}
+  <article class="article">
+    {{ content | safe }}
+  </article>
+
+  {# Related pages: list direct children (next URL-depth level under current page). #}
+  {% set _curDepth = (page.url | trimSlash).split('/') | length %}
+  {% set _children = [] %}
+  {% for p in collections.docPages %}
+    {% set _pDepth = (p.url | trimSlash).split('/') | length %}
+    {% if _pDepth == _curDepth + 1 and (p.url | startsWith(page.url)) %}
+      {% set _children = (_children.push(p), _children) %}
+    {% endif %}
+  {% endfor %}
+
+  {% if _children | length %}
+  <section class="related-pages" aria-label="Related pages in this section">
+    <h2>Explore in this section</h2>
+    <ul>
+      {% for p in _children %}
+        <li><a href="{{ site.url }}{{ p.url }}">{{ p.data.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</div>

@@ -1,0 +1,29 @@
+{% from "partials/icons.njk" import icon %}
+{% set _path = page.url or '/' %}
+<header class="site-header">
+  <div class="shell-wide site-header__inner">
+    <a class="brand" href="{{ site.url }}/" aria-label="{{ site.name }} — home">
+      {% include "partials/logo.njk" %}
+      <span class="brand-name">
+        <span class="brand-name__full">{{ site.shortName }}</span>
+        <span class="brand-name__short">CA</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle>
+      {{ icon('menu', 'nav-icon') }}
+      <span>Menu</span>
+    </button>
+    <nav class="site-nav" id="primary-nav" aria-label="Primary">
+      <a href="{{ site.url }}/" {% if _path == '/' %}aria-current="page"{% endif %}>
+        {{ icon('home') }}<span>Home</span>
+      </a>
+      {% for section in sections %}
+        {% set sectionUrl = '/' + section.slug + '/' %}
+        {% set isActive = (_path == sectionUrl) or (_path | startsWith(sectionUrl)) %}
+        <a href="{{ site.url }}{{ sectionUrl }}" {% if isActive %}aria-current="page"{% endif %}>
+          {{ icon(section.icon) }}<span>{{ section.short }}</span>
+        </a>
+      {% endfor %}
+    </nav>
+  </div>
+</header>

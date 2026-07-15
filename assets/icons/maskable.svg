@@ -1,0 +1,26 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1f4e79"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="512" height="512" fill="#1f4e79"/>
+  <g transform="translate(96 96) scale(5)">
+    <rect x="2" y="2" width="60" height="60" rx="12" fill="url(#sky)"/>
+    <g fill="#ffffff">
+      <rect x="10" y="30" width="10" height="22" rx="1"/>
+      <rect x="22" y="22" width="12" height="30" rx="1"/>
+      <rect x="36" y="34" width="8" height="18" rx="1"/>
+      <rect x="46" y="26" width="8" height="26" rx="1"/>
+    </g>
+    <g transform="translate(46 16)">
+      <circle cx="0" cy="0" r="9" fill="url(#amber)"/>
+      <circle cx="0" cy="0" r="3.2" fill="#ffffff"/>
+    </g>
+  </g>
+</svg>

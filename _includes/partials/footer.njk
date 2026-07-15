@@ -1,0 +1,31 @@
+{% from "partials/icons.njk" import icon %}
+<footer class="site-footer">
+  <div class="shell-wide">
+    <div class="site-footer__grid">
+      <div class="site-footer__about">
+        <a class="site-footer__brand" href="{{ site.url }}/">
+          {% include "partials/logo.njk" %}
+          <span>{{ site.shortName }}</span>
+        </a>
+        <p>{{ site.description }}</p>
+        <a class="site-footer__github" href="https://github.com/python-construction-automation" rel="noopener" aria-label="Project source on GitHub">
+          {{ icon('github', 'site-footer__github-icon') }}
+          <span>GitHub</span>
+        </a>
+      </div>
+      <div class="site-footer__nav" aria-label="Site sections">
+        <h2>Sections</h2>
+        <ul>
+          <li><a href="{{ site.url }}/">Home</a></li>
+          {% for section in sections %}
+            <li><a href="{{ site.url }}/{{ section.slug }}/">{{ section.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer__legal">
+      <span>&copy; 2026 {{ site.shortName }}. All rights reserved.</span>
+      <span>Built with Eleventy.</span>
+    </div>
+  </div>
+</footer>

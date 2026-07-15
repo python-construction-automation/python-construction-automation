@@ -1,0 +1,42 @@
+---
+layout: base
+permalink: /404.html
+eleventyExcludeFromCollections: true
+title: Page not found
+description: The page you were looking for could not be found. Return to the Construction Automation home page to continue exploring.
+---
+{% from "partials/icons.njk" import icon %}
+
+<section class="hero-band">
+  <div class="shell">
+    <div class="hero" style="text-align:center;">
+      <div class="hero__logo-row">
+        {% include "partials/logo.njk" %}
+      </div>
+      <h1 class="hero__title">404 · Page not found</h1>
+      <p class="hero__subtitle">
+        The page you were looking for doesn&rsquo;t exist or has moved.
+        Pick a section below to continue.
+      </p>
+
+      <div class="hero__cta-grid">
+        <a class="cta-button" data-icon="ingest" href="{{ site.url }}/">
+          <span class="cta-button__icon" aria-hidden="true">{{ icon('home', 'cta-icon') }}</span>
+          <span class="cta-button__body">
+            <span class="cta-button__title">Home</span>
+            <span class="cta-button__desc">Start from the top — site overview and main sections.</span>
+          </span>
+        </a>
+        {% for section in sections %}
+          <a class="cta-button" data-icon="{{ section.icon }}" href="{{ site.url }}/{{ section.slug }}/">
+            <span class="cta-button__icon" aria-hidden="true">{{ icon(section.icon, 'cta-icon') }}</span>
+            <span class="cta-button__body">
+              <span class="cta-button__title">{{ section.title }}</span>
+              <span class="cta-button__desc">{{ section.blurb }}</span>
+            </span>
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
